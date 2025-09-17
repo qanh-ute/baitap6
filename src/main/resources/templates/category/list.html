@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+<body>
+<main layout:fragment="content">
+    <h2>Danh sách Category</h2>
+    <form method="get" th:action="@{/categories}">
+        <input type="text" name="keyword" th:value="${keyword}" placeholder="Tìm theo tên...">
+        <button type="submit">Tìm kiếm</button>
+    </form>
+
+    <a th:href="@{/categories/new}">Thêm mới</a>
+    <table border="1" width="100%">
+        <tr>
+            <th>ID</th>
+            <th>Tên</th>
+            <th>Mô tả</th>
+            <th>Hành động</th>
+        </tr>
+        <tr th:each="c : ${categories}">
+            <td th:text="${c.id}"></td>
+            <td th:text="${c.name}"></td>
+            <td th:text="${c.description}"></td>
+            <td>
+                <a th:href="@{/categories/edit/{id}(id=${c.id})}">Sửa</a>
+                <a th:href="@{/categories/delete/{id}(id=${c.id})}"
+                   onclick="return confirm('Xóa?')">Xóa</a>
+            </td>
+        </tr>
+    </table>
+
+    <div>
+        <span th:text="${categories.number + 1}"></span> / <span th:text="${categories.totalPages}"></span>
+        <a th:if="${categories.hasPrevious()}"
+           th:href="@{/categories(page=${categories.number - 1},keyword=${keyword})}">Trước</a>
+        <a th:if="${categories.hasNext()}"
+           th:href="@{/categories(page=${categories.number + 1},keyword=${keyword})}">Sau</a>
+    </div>
+</main>
+</body>
+</html>
